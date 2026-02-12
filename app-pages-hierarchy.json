@@ -1,0 +1,383 @@
+{
+  "app_name": "VibeCoding Fitness App",
+  "description": "Complete page hierarchy including main pages, subpages, and flow-initiating pages",
+  "pages": {
+    "root": {
+      "path": "/",
+      "file": "app/index.tsx",
+      "description": "App entry point - redirects to splash",
+      "type": "redirect"
+    },
+    "splash": {
+      "path": "/splash",
+      "file": "app/splash.tsx",
+      "description": "App initialization and authentication check",
+      "type": "initialization",
+      "flows_to": ["welcome", "dashboard", "biometric-auth"]
+    },
+    "welcome": {
+      "path": "/welcome",
+      "file": "app/welcome.tsx",
+      "description": "Welcome screen with app introduction",
+      "type": "onboarding",
+      "actions": ["Get Started", "Sign In", "Continue as Guest"]
+    },
+    "onboarding": {
+      "path": "/onboarding",
+      "file": "app/onboarding/index.tsx",
+      "layout": "app/onboarding/_layout.tsx",
+      "description": "Multi-step onboarding flow with feature introduction",
+      "type": "flow",
+      "steps": [
+        "Track Your Fitness",
+        "Achieve Your Goals",
+        "Smart Insights",
+        "Join the Community"
+      ],
+      "flows_to": ["auth/signup", "auth/signin"]
+    },
+    "biometric_auth": {
+      "path": "/biometric-auth",
+      "file": "app/biometric-auth.tsx",
+      "description": "Biometric authentication screen (Face ID/Touch ID/Fingerprint)",
+      "type": "authentication_flow",
+      "triggers": "When biometric is enabled and available",
+      "actions": ["Use Biometric", "Use Passcode", "Skip for now"],
+      "flows_to": ["dashboard", "auth/signin"]
+    },
+    "authentication": {
+      "base_path": "/auth",
+      "layout": "app/auth/_layout.tsx",
+      "description": "Authentication flow pages",
+      "type": "flow_group",
+      "pages": {
+        "signin": {
+          "path": "/auth/signin",
+          "file": "app/auth/signin.tsx",
+          "description": "User sign in form with email/password",
+          "type": "form",
+          "features": ["Email validation", "Password visibility toggle", "Forgot password link"],
+          "flows_to": ["dashboard", "auth/signup"]
+        },
+        "signup": {
+          "path": "/auth/signup",
+          "file": "app/auth/signup.tsx",
+          "description": "User registration form",
+          "type": "form",
+          "features": ["Name input", "Email validation", "Password confirmation", "Password visibility toggle"],
+          "flows_to": ["dashboard", "auth/signin"]
+        }
+      }
+    },
+    "dashboard": {
+      "path": "/dashboard",
+      "file": "app/dashboard.tsx",
+      "description": "Main dashboard with health metrics and workouts",
+      "type": "main_screen",
+      "features": [
+        "User greeting with profile image",
+        "Progress card",
+        "Health metrics (Blood Pressure, Heart Rate)",
+        "Workout program slider",
+        "Bottom navigation"
+      ],
+      "navigation_to": ["dailyReport", "hardwareControl", "settings"]
+    },
+    "daily_report": {
+      "path": "/dailyReport",
+      "file": "app/dailyReport.tsx",
+      "description": "Detailed daily health and workout report",
+      "type": "report_screen",
+      "features": [
+        "Number slider for date selection",
+        "Health grade card",
+        "Health metrics (Calories, Weight, Blood Pressure, Heart Rate)",
+        "Workout chart with weekly/daily/monthly views"
+      ]
+    },
+    "hardware_control": {
+      "path": "/hardwareControl",
+      "file": "app/hardwareControl.tsx",
+      "description": "Hardware device control interface",
+      "type": "control_screen",
+      "features": [
+        "Exercise timer with start/pause/reset",
+        "Contraction time control",
+        "Release time control",
+        "Pressure control",
+        "Exercise duration setting",
+        "Real-time phase tracking (Contraction/Release)"
+      ]
+    },
+    "settings": {
+      "base_path": "/settings",
+      "file": "app/settings/index.tsx",
+      "layout": "app/settings/_layout.tsx",
+      "description": "Main settings screen with user profile and app configuration",
+      "type": "settings_group",
+      "sections": {
+        "profile_section": {
+          "description": "User profile display with avatar, name, email",
+          "action": "Navigate to profile page"
+        },
+        "account_settings": [
+          "Profile management",
+          "Notifications toggle",
+          "Privacy & Security"
+        ],
+        "app_settings": [
+          "Dark/Light mode toggle",
+          "Language selection",
+          "Color customization",
+          "Font customization"
+        ],
+        "legal": [
+          "Privacy Policy",
+          "Terms of Service"
+        ],
+        "support": [
+          "Help & Support",
+          "Manual",
+          "About"
+        ]
+      },
+      "subpages": {
+        "profile": {
+          "path": "/settings/profile",
+          "file": "app/settings/profile.tsx",
+          "description": "Comprehensive user profile management",
+          "type": "profile_management",
+          "features": [
+            "Profile photo with avatar selection modal",
+            "Personal information (Name, Email, Age)",
+            "Physical stats (Height, Weight, BMI calculation)",
+            "Weekly progress tracking",
+            "Fitness goals and activity level selection",
+            "Achievement system with badges",
+            "Statistics (Longest streak, Average workout, Monthly stats)"
+          ],
+          "modals": [
+            "Profile edit modal with form validation",
+            "Avatar selection modal with multiple options"
+          ]
+        },
+        "privacy": {
+          "path": "/settings/privacy",
+          "file": "app/settings/privacy.tsx",
+          "description": "Privacy and security settings with biometric setup",
+          "type": "security_flow",
+          "features": [
+            "Biometric authentication toggle (Face ID/Touch ID/Fingerprint)",
+            "Password change functionality",
+            "Auto-lock settings with time selection",
+            "Screenshot blocking toggle"
+          ],
+          "flows": {
+            "biometric_setup": {
+              "description": "Biometric authentication setup flow",
+              "steps": [
+                "Check biometric availability",
+                "Test biometric authentication",
+                "Enable/disable biometric login",
+                "Show success/error alerts"
+              ]
+            },
+            "auto_lock_setup": {
+              "description": "Auto-lock time configuration",
+              "modal": "Auto-lock time selection drawer",
+              "options": [
+                "Immediately",
+                "30 seconds",
+                "1 minute",
+                "5 minutes",
+                "15 minutes",
+                "30 minutes",
+                "1 hour",
+                "Never"
+              ]
+            }
+          }
+        },
+        "color_customization": {
+          "path": "/settings/colorCustomization",
+          "file": "app/settings/colorCustomization.tsx",
+          "description": "Advanced color theme customization",
+          "type": "customization_flow",
+          "features": [
+            "Color group management (Primary, Background, Text, etc.)",
+            "Quick color presets for each group",
+            "Custom color picker with HSV controls",
+            "Real-time preview",
+            "Reset functionality (individual groups or all)"
+          ],
+          "color_groups": [
+            "Primary/Accent",
+            "Background",
+            "Card Background",
+            "Primary Text",
+            "Secondary Text",
+            "Muted Text",
+            "Borders",
+            "Overlays"
+          ],
+          "modal": "Advanced color picker with 2D color area and hue slider"
+        },
+        "font_customization": {
+          "path": "/settings/fontCustomization",
+          "file": "app/settings/fontCustomization.tsx",
+          "description": "Font family customization",
+          "type": "customization_screen",
+          "features": [
+            "Font family selection",
+            "Live preview of selected fonts",
+            "Font examples and descriptions",
+            "Reset to default functionality"
+          ],
+          "font_options": [
+            "System Default",
+            "Monospace",
+            "Serif",
+            "Sans Serif",
+            "Cursive",
+            "Fantasy"
+          ]
+        },
+        "about": {
+          "path": "/settings/about",
+          "file": "app/settings/about.tsx",
+          "description": "App information and company details",
+          "type": "information_screen",
+          "sections": [
+            "App info with logo and version",
+            "Company information with website and support links",
+            "Open source licenses link",
+            "Copyright and build information",
+            "Technical information (Platform, Framework, Build)"
+          ],
+          "external_links": [
+            "Company website",
+            "Support email",
+            "Open source licenses page"
+          ]
+        },
+        "licenses": {
+          "path": "/settings/licenses",
+          "file": "app/settings/licenses.tsx",
+          "description": "Third-party software licenses and attributions",
+          "type": "legal_information",
+          "features": [
+            "Categorized license list",
+            "External links to source repositories",
+            "License information with versions",
+            "Grouped by category (Core Framework, UI Components, etc.)"
+          ],
+          "categories": [
+            "Core Framework",
+            "Development Platform",
+            "Navigation",
+            "UI Components",
+            "Styling",
+            "Language",
+            "Animation",
+            "Gestures"
+          ]
+        }
+      }
+    },
+    "deprecated_color_customization": {
+      "path": "/colorCustomization",
+      "file": "app/colorCustomization.tsx",
+      "description": "Legacy color customization (duplicate of settings version)",
+      "type": "deprecated",
+      "note": "This appears to be a duplicate of the settings color customization page"
+    }
+  },
+  "storyboards": {
+    "description": "Development storyboards for component testing",
+    "location": "app/tempobook/storyboards/",
+    "pages": {
+      "ui_components_showcase": {
+        "id": "4d2df977-551e-4c94-b94b-8bcfe36281c1",
+        "file": "app/tempobook/storyboards/4d2df977-551e-4c94-b94b-8bcfe36281c1/index.tsx",
+        "description": "Showcase of all UI components",
+        "components_displayed": [
+          "Header",
+          "ProgressCard",
+          "SectionHeader",
+          "MetricCard",
+          "MiniBarChart",
+          "HeartRateLine",
+          "FilterTabs",
+          "DateDataPicker",
+          "WorkoutCard",
+          "PortraitCard",
+          "BottomNavigation"
+        ]
+      },
+      "progress_slider_demo": {
+        "id": "791a7539-6ec6-4696-b828-cd9d6b6027f1",
+        "file": "app/tempobook/storyboards/791a7539-6ec6-4696-b828-cd9d6b6027f1/index.tsx",
+        "description": "Interactive demo of ProgressSlider component",
+        "features": [
+          "Power Level slider",
+          "Intensity slider",
+          "Pressure slider with decimal steps"
+        ]
+      }
+    }
+  },
+  "navigation_flows": {
+    "app_initialization": {
+      "entry_point": "app/index.tsx",
+      "flow": "index → splash → (welcome|dashboard|biometric-auth)",
+      "decision_points": [
+        "Authentication status check",
+        "Biometric availability and enablement check"
+      ]
+    },
+    "authentication_flow": {
+      "entry_points": ["welcome", "biometric-auth", "splash"],
+      "flow": "(welcome|biometric-auth) → auth/(signin|signup) → dashboard",
+      "alternative_flows": [
+        "welcome → dashboard (guest mode)",
+        "biometric-auth → dashboard (successful biometric)"
+      ]
+    },
+    "onboarding_flow": {
+      "entry_point": "welcome",
+      "flow": "welcome → onboarding → auth/(signin|signup)",
+      "steps": 4,
+      "skippable": true
+    },
+    "biometric_setup_flow": {
+      "entry_point": "settings/privacy",
+      "trigger": "Biometric toggle activation",
+      "flow": "privacy → biometric test → enable/disable → confirmation",
+      "requirements": ["Biometric hardware available", "Biometric enrolled on device"]
+    },
+    "main_app_navigation": {
+      "hub": "dashboard",
+      "primary_destinations": [
+        "dailyReport",
+        "hardwareControl",
+        "settings"
+      ],
+      "navigation_method": "Bottom navigation + direct routing"
+    }
+  },
+  "summary": {
+    "total_main_pages": 8,
+    "total_subpages": 6,
+    "total_flow_pages": 4,
+    "total_storyboards": 2,
+    "authentication_methods": ["Email/Password", "Biometric", "Guest mode"],
+    "customization_options": ["Colors", "Fonts", "Themes"],
+    "main_features": [
+      "Health tracking",
+      "Workout management",
+      "Hardware control",
+      "User customization",
+      "Biometric security"
+    ]
+  }
+}
